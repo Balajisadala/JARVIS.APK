@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A multi-turn AI conversation thread owned by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching the parent user path."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short display title of the conversation (1 to 120 characters)."
+        },
+        "preview": {
+          "type": "string",
+          "description": "Latest message preview snippet (0 to 300 characters)."
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "te", "hi"],
+          "description": "Active conversation language code."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this conversation (0 to 10000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp() on edits."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "preview",
+        "languageCode",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual message inside a user conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Denormalized authenticated owner UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model", "system"],
+          "description": "Message author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body text (1 to 16000 characters)."
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "te", "hi"],
+          "description": "Language code associated with this message."
+        },
+        "sourceKind": {
+          "type": "string",
+          "enum": ["user_input", "ai_generated", "action_result"],
+          "description": "Distinguishes AI-generated responses from user inputs and device action outputs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "text",
+        "languageCode",
+        "sourceKind",
+        "createdAt"
+      ]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "A user-created scheduled reminder synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Reminder title (1 to 140 characters)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional reminder details (0 to 400 characters)."
+        },
+        "triggerAtMillis": {
+          "type": "integer",
+          "description": "Scheduled epoch timestamp in milliseconds."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the reminder has been completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "notes",
+        "triggerAtMillis",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User-scoped AI conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Ordered chat messages belonging to a specific user conversation."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderItem" },
+      "description": "User-scoped scheduled reminders."
+    }
+  }
+}

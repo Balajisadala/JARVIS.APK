@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis AI",
+  "description": "Futuristic voice-activated personal AI assistant powered by Gemini through Firebase AI Logic, featuring multilingual speech (English, Telugu, Hindi), holographic UI, smart phone assistance, reminders, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
